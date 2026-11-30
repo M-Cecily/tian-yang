@@ -1929,7 +1929,7 @@ body:has(.profile-stage:not([data-phase="hang"])) #panel {box-shadow:0 12px 50px
 .dim-opening{position:relative;min-height:290px;flex:1;overflow:hidden;background:radial-gradient(ellipse at 25% 89%,#d9dff9,transparent 56%),#f4f4f9;isolation:isolate}
 .dim-exhibit [hidden]{display:none}
 .dim-title{position:absolute;z-index:2;right:6%;top:8%;max-width:52%;text-align:right}
-.dim-title p,.dim-copy>small{font:11px var(--mono);letter-spacing:.075em;color:#415887}
+.dim-title p,.dim-copy>small{font:11px var(--mono);letter-spacing:.075em;color:var(--muted)}
 .dim-title h2{font:550 clamp(34px,4.6vw,80px)/1.04 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.06em;margin:8px 0}
 .dim-sculpture{position:absolute;left:0;bottom:-1%;width:53%;height:94%;object-fit:contain;object-position:left bottom;pointer-events:none;z-index:1}
 .dim-strip{position:absolute;inset:40% -12% auto;transform:rotate(-5deg);perspective:850px}
@@ -1946,15 +1946,15 @@ body:has(.profile-stage:not([data-phase="hang"])) #panel {box-shadow:0 12px 50px
 .dim-picker .dimension-card{display:block;text-align:center;border:1px solid transparent;border-radius:25px;padding:8px 5px;background:transparent;backdrop-filter:none;color:#223567}
 .dim-picker .dimension-card>span{color:inherit;border:0;font-size:clamp(11px,1.1vw,15px)}
 .dim-picker .dimension-card:hover,.dim-picker .dimension-card[aria-pressed=true]{background:#243c9c;color:#fff;transform:none}
-.dim-detail{flex:1;display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1.16fr);align-items:center;align-content:center;gap:6%;padding:clamp(17px,3vw,50px);background:radial-gradient(ellipse at 20% 56%,#e6eafa,transparent 48%),#fff}
+.dim-detail{flex:1;display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1.16fr);align-items:center;align-content:center;gap:6%;padding:clamp(17px,3vw,50px);background:var(--reading);color:var(--text)}
 .cube-stage{--edge:clamp(102px,12vw,205px);perspective:850px;display:grid;place-items:center;padding:20px 0}
 .dim-cube{position:relative;width:var(--edge);height:calc(var(--edge)*1.23);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(var(--turn,-17deg));transition:transform .7s cubic-bezier(.2,.75,.25,1)}
 .cube-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;transform:rotateY(calc(var(--face)*90deg)) translateZ(calc(var(--edge)*.5));background:#334ac4;color:#fff;border:1px solid #bac4fc}
 .cube-face div{position:absolute;inset:0;padding:12% 8%;background:linear-gradient(#0a155eb8,transparent 88%)}
 .cube-face small,.cube-face strong{display:block;text-align:center}.cube-face small{font-size:10px}.cube-face strong{font:normal clamp(24px,3.3vw,52px)/1.2 Georgia,serif}
 .dim-copy h2{font:550 clamp(22px,2.3vw,38px)/1.22 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.04em;margin:9px 0 14px}
-.dim-copy p{font-size:clamp(12px,1.02vw,15px);line-height:1.8;color:#394861;margin:8px 0}.dim-copy footer{display:flex;gap:12px;flex-wrap:wrap;margin-top:13px}.dim-copy footer a{color:#2648a3;font-size:11px}
-.dim-back{display:block;margin-bottom:14px;background:none;border:0;padding:4px 0;color:#3a5593;font-size:12px}
+.dim-copy p{font-size:clamp(12px,1.02vw,15px);line-height:1.8;color:var(--text);margin:8px 0}.dim-copy footer{display:flex;gap:12px;flex-wrap:wrap;margin-top:13px}.dim-copy footer a{color:var(--accent);font-size:11px}
+.dim-back{display:block;margin-bottom:14px;background:none;border:0;padding:4px 0;color:var(--accent);font-size:12px}
 @media(max-width:768px){.dim-exhibit{overflow:visible}.dim-opening{min-height:360px}.dim-detail{grid-template-columns:1fr;gap:4px;padding:18px}.cube-stage{--edge:108px}.dim-title{top:9%;max-width:55%}.dim-sculpture{width:64%}.dim-picker{padding:8px 3px}.dim-picker .dimension-card{padding:7px 2px}.dim-copy p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.dim-strip>div{animation:none}.dim-cube{transition:none}}
 .photo-space{transform-style:flat}.photo-universe{perspective:none}
@@ -2013,8 +2013,8 @@ body,body :where(*):not(svg):not(path){font-family:var(--font)!important}
 .orbit-stage{width:100%;min-height:0}
 .still-bust{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;z-index:1;pointer-events:none;user-select:none}
 .dim-opening{flex:1 0 auto;min-height:clamp(270px,42vh,540px)}.dim-opening .orbit-stage{min-height:inherit}
-.office-toolbar [data-life-skip]{margin-inline-start:auto;margin-inline-end:12px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;color:inherit;background:transparent;font-size:12px;cursor:pointer}
-.office-body:has(.profile-stage[data-phase=complete]) [data-life-skip]{display:none}
+.profile-stage[role=button]{cursor:pointer}
+.profile-stage[role=button] [data-life-replay]{visibility:hidden}
 #tags,.detail-open #tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
 #tags .chip{width:100%;min-width:0;white-space:normal;min-height:34px;margin:0;text-align:center;line-height:1.25}
 @media(max-width:768px){.dim-opening{height:min(106vw,420px);min-height:0;flex:none}.dim-opening .orbit-stage{min-height:0}}
@@ -3309,6 +3309,7 @@ function playLifeFilm(stage,play) {
   const overview=stage.querySelector('.life-overview');
   scroll.scrollTop=0;scroll.inert=false;overview.inert=true;
   function finish(){
+    stage.removeAttribute('tabindex');stage.removeAttribute('role');stage.removeAttribute('aria-label');
     setPhase('complete');scroll.inert=true;overview.inert=false;
   }
   surface.inert=true;
@@ -3328,6 +3329,17 @@ function playLifeFilm(stage,play) {
     surface.inert=false;follow=false;draw(1);finish();return;
   }
   setPhase('hang');
+  stage.tabIndex=0;stage.setAttribute('role','button');stage.setAttribute('aria-label',say('跳过播放，查看四项总览','Skip playback and read the overview'));
+  function skipPlayback(event){
+    if(phase==='complete')return;
+    if(event.type==='keydown'&&(event.target!==stage||!['Enter',' '].includes(event.key)))return;
+    event.preventDefault();event.stopPropagation();
+    cancelAnimationFrame(frame);effects.forEach(a=>a.cancel());
+    stage.classList.add('instant-summary');surface.inert=false;follow=false;draw(1);finish();
+    if(event.type==='keydown')stage.querySelector('[data-life-replay]').focus({preventScroll:true});
+  }
+  stage.addEventListener('click',skipPlayback,{capture:true,signal:listeners.signal});
+  stage.addEventListener('keydown',skipPlayback,{signal:listeners.signal});
   effects.push(hanger.animate([{transform:'translateY(-100%) rotate(-8deg)'},{transform:'translateY(1%) rotate(2.5deg)',offset:.65},{transform:'rotate(-1deg)'}],{duration:840,easing:'cubic-bezier(.18,.75,.28,1)',fill:'both'}));
   function tick(now) {
     if(!stage.isConnected)return;
@@ -3434,7 +3446,7 @@ function drawOffice(body, isNew, flipPage) {
     body.querySelectorAll('.back,.eyebrow,.window-close').forEach(el=>el.remove());
     while(body.firstChild)saved.append(body.firstChild);
   }
-  body.innerHTML='<header class="office-toolbar"><span>'+say(clinical?'临床研究':'学术档案',clinical?'Clinical research':'Academic profile')+'</span>'+(clinical?'':'<button type="button" data-life-skip>'+say('跳过动画','Skip animation')+' →</button>')+closeWindow()+'</header>'+
+  body.innerHTML='<header class="office-toolbar"><span>'+say(clinical?'临床研究':'学术档案',clinical?'Clinical research':'Academic profile')+'</span>'+closeWindow()+'</header>'+
     '<div class="office-stage '+(clinical?'clinical-stage':'profile-stage')+'">'+doctorScene(clinical)+
     (clinical?'<article class="clinical-paper"><div class="chart-bar"><small>'+say('肝胆外科　/　临床研究','HEPATOBILIARY SURGERY　/　RESEARCH')+' · '+serial(i+1)+'</small><button data-fold>'+say('收起','Collapse')+'</button></div><div class="chart-content" tabindex="0"></div><nav class="chart-nav"><button data-chart-step="-1"></button><span data-folio aria-live="polite"></span><button data-chart-step="1"></button></nav></article>':
     '<div class="office-heading"><h2 class="detail-title">'+title+'</h2></div>'+profileRoute(id))+'</div>';
@@ -3473,11 +3485,6 @@ renderPanel=function(){
   if(next)drawOffice(body,isNew,flipPage);
 };
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-life-skip]')){
-    const stage=document.querySelector('.profile-stage');
-    playLifeFilm(stage,false);
-    stage.querySelector('[data-life-replay]').focus({preventScroll:true});
-  }
   if(e.target.closest('[data-life-replay]'))playLifeFilm(document.querySelector('.profile-stage'),true);
   if(e.target.closest('[data-fold]')){setChartState(true,false);document.querySelector('[data-expand-chart]')?.focus({preventScroll:true});}
   if(e.target.closest('[data-expand-chart]')){setChartState(false,true);document.querySelector('[data-fold]')?.focus({preventScroll:true});}
